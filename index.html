@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark Media | Creative Advertising Agency</title>
+    <meta name="description"
+        content="Spark Media turns your ideas into advertising campaigns that light up the market. Specialized in social media, branding, and motion graphics.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Home Page Specific Styles */
+        .hero {
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(255, 87, 34, 0.1) 0%, rgba(18, 18, 18, 1) 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9IiMzMzMiLz48L3N2Zz4=');
+            opacity: 0.1;
+            animation: moveBackground 100s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            /* Reduced from 3.5rem */
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #FF5722);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            /* Reduced from 1.25rem */
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            /* Limit width to eye reading level */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .featured-work {
+            margin-top: 2rem;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .work-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            max-height: 300px;
+            /* Constrain max height */
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .work-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .work-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .work-item:hover .work-overlay {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+                /* Reduced for mobile */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="container">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Spark Media">
+            </a>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>We turn your ideas into campaigns that light up the market.</h1>
+            <p>Spark Media is your creative partner for social media, branding, and visual storytelling. Let's make your
+                brand shine.</p>
+            <a href="contact.html" class="btn">Request a Quote <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Intro / Core Services Preview -->
+    <section class="section-padding container">
+        <div class="text-center mb-2">
+            <h2>Our Expertise</h2>
+            <p class="text-muted">Comprehensive solutions for modern brands.</p>
+        </div>
+        <div class="services-preview">
+            <div class="service-card">
+                <i class="fa-solid fa-bullhorn"></i>
+                <h3>Social Media</h3>
+                <p>Engaging campaigns that build community and drive sales.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-pen-nib"></i>
+                <h3>Brand Design</h3>
+                <p>Unforgettable logos and identities that stand out.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-film"></i>
+                <h3>Motion Graphics</h3>
+                <p>Dynamic commercial videos that tell your story.</p>
+            </div>
+        </div>
+        <div class="text-center" style="margin-top: 2rem;">
+            <a href="services.html" class="btn btn-outline">View All Services</a>
+        </div>
+    </section>
+
+    <!-- Featured Portfolio -->
+    <section class="section-padding container" style="background-color: #1a1a1a; border-radius: 20px; padding: 3rem;">
+        <div class="text-center mb-2">
+            <h2>Recent Work</h2>
+            <p>Some of our latest success stories.</p>
+        </div>
+        <div class="work-grid">
+            <div class="work-item">
+                <img src="assets/images/portfolio-1.png" alt="Flame Burger">
+                <div class="work-overlay">
+                    <h4>Flame Burger</h4>
+                    <p>Ad Campaign</p>
+                </div>
+            </div>
+            <div class="work-item">
+                <img src="assets/images/portfolio-2.png" alt="BlueTech">
+                <div class="work-overlay">
+                    <h4>BlueTech</h4>
+                    <p>Brand Identity</p>
+                </div>
+            </div>
+            <div class="work-item">
+                <img src="assets/images/portfolio-3.png" alt="Auto Star">
+                <div class="work-overlay">
+                    <h4>AutoStar</h4>
+                    <p>Commercial Video</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center" style="margin-top: 2rem;">
+            <a href="portfolio.html" class="btn">View Full Portfolio</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <img src="assets/images/logo.png" style="height: 40px; margin-bottom: 1rem;" alt="Spark Media">
+                <p style="color: grey; font-size: 0.9rem;">Turning ideas into visual reality. Your partner in creative
+                    advertising.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul style="line-height: 2;">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul style="line-height: 2; color: grey;">
+                    <li><i class="fa-solid fa-location-dot" style="width: 20px;"></i> Kuwait City, Business Tower</li>
+                    <li><i class="fa-solid fa-phone" style="width: 20px;"></i> +965 9000 1234</li>
+                    <li><i class="fa-solid fa-envelope" style="width: 20px;"></i> info@sparkmedia.com</li>
+                </ul>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-behance"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center" style="padding-top: 1rem; border-top: 1px solid #222; font-size: 0.8rem; color: #555;">
+            &copy; 2026 Spark Media Advertising. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
